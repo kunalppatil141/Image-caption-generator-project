@@ -1,0 +1,438 @@
+/* index.css */
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-20px) rotate(120deg); }
+  66% { transform: translateY(20px) rotate(240deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.7); opacity: 0.5; }
+}
+
+/* Global Button Styles */
+button, 
+.btn {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Upload Page Styles */
+.divtop {
+  height: 100vh;
+  width: 100%;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.div1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  width: 100%;
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Image Upload Area */
+.imgcss {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  border: 3px dashed #667eea;
+  padding: 1rem;
+  background: #f8f9ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.imgcss::before {
+  content: "📷";
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.imgcss::after {
+  content: "Drop your image here or click to upload";
+  color: #667eea;
+  font-weight: 500;
+  text-align: center;
+}
+
+.rightbar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.heading {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Generate Button */
+.btnGenerate {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  border-radius: 25px;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: block;
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  text-align: center;
+  width: 100%;
+  margin-top: 2rem;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btnGenerate:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(45deg, #764ba2, #667eea);
+}
+
+/* Result Page Styles */
+.result-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+}
+
+.result-window {
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 800px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.result-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #667eea;
+}
+
+.result-image-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.result-image {
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.result-caption {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: #f8f9ff;
+  border-radius: 10px;
+  border-left: 4px solid #667eea;
+}
+
+.caption-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.caption-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.caption-text {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.caption-actions {
+  display: flex;
+  gap: 10px;
+}
+
+
+/* Action Buttons */
+.text-to-speech-btn,
+.translate-btn {
+  padding: 0.9rem 1.5rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0.5rem;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.text-to-speech-btn {
+  background: linear-gradient(45deg, #4CAF50, #45a049);
+  color: white;
+}
+
+.text-to-speech-btn:hover {
+  background: linear-gradient(45deg, #45a049, #4CAF50);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+}
+
+.translate-btn {
+  background: linear-gradient(45deg, #008CBA, #0077a3);
+  color: white;
+}
+
+.translate-btn:hover {
+  background: linear-gradient(45deg, #0077a3, #008CBA);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 140, 186, 0.3);
+}
+
+/* Extra buttons container */
+.extra-button {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Logout Button */
+.result-logout {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.result-logout:hover {
+  background: linear-gradient(45deg, #764ba2, #667eea);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .div1 {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+  
+  .heading {
+    font-size: 2rem;
+  }
+  
+  .result-window {
+    padding: 1.5rem;
+  }
+  
+  .result-heading {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .divtop {
+    padding: 1rem;
+  }
+  
+  .div1 {
+    padding: 1.5rem;
+  }
+  
+  .extra-button {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .text-to-speech-btn,
+  .translate-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .result-caption {
+    font-size: 1.1rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading {
+    font-size: 1.75rem;
+  }
+  
+  .result-heading {
+    font-size: 1.25rem;
+  }
+  
+  .btnGenerate {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #764ba2, #667eea);
+}
+
+/* Add these styles to your existing index.css */
+
+.upload-area {
+  margin: 20px 0;
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #ddd;
+  border-radius: 15px;
+  padding: 2.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: white;
+  min-height: 200px;
+}
+
+.upload-label:hover {
+  border-color: #667eea;
+  background-color: #f8f9ff;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #667eea;
+}
+
+.upload-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.upload-subtext {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.selected-file {
+  font-size: 0.9rem;
+  color: #333;
+  margin-top: 1rem;
+}
+
+.file-name {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.preview-container {
+  text-align: center;
+}

@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "react-speech-kit": "^3.0.1",
+    "yarn": "^1.22.19"
+  }
+}
